@@ -1,0 +1,1514 @@
+/* ==========================================================================
+   Pandora's Redemption — Vintage Editorial / Archival GDD Showcase
+   Inspired by OldSoul editorial print design & Semih Gül's Greek ink GDD
+   Rules: Zero gradients, zero neon glows, flat parchment & letterpress ink
+   ========================================================================== */
+
+:root {
+  --paper: #f2ece1;
+  --paper-alt: #e9e1d2;
+  --paper-plate: #f7f3ea;
+  --ink: #181512;
+  --ink-muted: #554c43;
+  --ink-soft: #817669;
+  --rule: #cfc5b3;
+  --rule-strong: #181512;
+
+  --crimson: #992620;
+  --crimson-tint: #ece0d5;
+  --ochre: #866123;
+  --olive: #3f5a3e;
+  --slate: #2f5573;
+  --plum: #5d3e7a;
+
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-caps: 'Cinzel', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --max-width: 1180px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+a:hover {
+  color: var(--crimson);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--paper-alt);
+  padding: 0.1em 0.38em;
+  border: 1px solid var(--rule);
+}
+
+.container {
+  width: min(var(--max-width), 92vw);
+  margin: 0 auto;
+}
+
+/* Flat Greek Meander Hairline Divider */
+.meander-bar {
+  height: 14px;
+  width: 100%;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--paper-plate);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12' viewBox='0 0 36 12'%3E%3Cpath d='M2 11V2h11v6H6V5h3v1H7v1h4V3H4v8M20 11V2h11v6h-7V5h3v1h-2v1h4V3h-7v8' fill='none' stroke='%23992620' stroke-width='1.1' opacity='0.65'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* ==========================================================================
+   Editorial Masthead Navigation
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.masthead-meta {
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.masthead-meta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 32px;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 58px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.brand-rune {
+  font-family: var(--font-caps);
+  color: var(--crimson);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding: 0.2rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.nav-links a:hover {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-plate);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.34rem 0.6rem;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav-pdf-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.38rem 0.78rem;
+  border: 1px solid var(--crimson);
+  color: var(--crimson);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.nav-pdf-btn:hover {
+  background: var(--crimson);
+  color: var(--paper);
+}
+
+.menu-toggle {
+  display: none;
+  background: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  padding: 0.3rem 0.58rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   Hero Masthead & Screening Room
+   ========================================================================== */
+.hero {
+  padding: 3.2rem 0 3.6rem;
+}
+
+.hero-masthead {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2.5rem;
+  align-items: end;
+  padding-bottom: 2.6rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin: 0 0 1rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(3rem, 6.4vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.35rem;
+  color: var(--ink);
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--crimson);
+}
+
+.hero-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.38;
+  color: var(--ink);
+  margin: 0 0 1.2rem;
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--crimson);
+  max-width: 580px;
+}
+
+.hero-lead {
+  color: var(--ink-muted);
+  font-size: 0.97rem;
+  margin: 0 0 1.8rem;
+  max-width: 600px;
+}
+
+.hero-lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.74rem 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-primary {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--paper);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.btn-secondary:hover {
+  background-color: var(--crimson);
+  color: var(--paper);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: var(--rule);
+  color: var(--ink-muted);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Hand-Drawn Ink Illustration Plate blended directly onto parchment */
+.hero-etching {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background-color: var(--paper-plate);
+  padding: 1rem 1rem 0.75rem;
+}
+
+.hero-etching img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.hero-etching figcaption {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Archival Trailer Screening Block */
+.screening-block {
+  margin-top: 2.5rem;
+}
+
+.trailer-frame {
+  border: 1px solid var(--rule-strong);
+  background-color: var(--ink);
+}
+
+.trailer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.62rem 1rem;
+  background-color: var(--paper-plate);
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.trailer-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background-color: var(--crimson);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.video-wrapper {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #12100e;
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  background-color: rgba(24, 21, 18, 0.42);
+  cursor: pointer;
+  transition: opacity 0.22s ease, background-color 0.22s ease;
+}
+
+.video-overlay:hover {
+  background-color: rgba(24, 21, 18, 0.28);
+}
+
+.video-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.play-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.65rem;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.video-overlay:hover .play-stamp {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--paper);
+}
+
+.play-triangle {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+/* Ruled Spec Ledger */
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-left: 1px solid var(--rule-strong);
+  border-right: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+}
+
+.spec-card {
+  padding: 1rem 1.1rem;
+  border-right: 1px solid var(--rule);
+}
+
+.spec-card:last-child {
+  border-right: none;
+}
+
+.spec-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin-bottom: 0.3rem;
+}
+
+.spec-value {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Section Headers & Rhythm
+   ========================================================================== */
+.section {
+  padding: 4.2rem 0;
+}
+
+.section-alt {
+  background-color: var(--paper-alt);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: end;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.2rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 0.4rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1.05;
+  margin: 0;
+  color: var(--ink);
+}
+
+.section-desc {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  max-width: 480px;
+  justify-self: end;
+}
+
+/* ==========================================================================
+   01 · Four Pillars (Ruled Archive Ledger)
+   ========================================================================== */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+}
+
+.pillar-card {
+  padding: 1.65rem 1.45rem;
+  border-right: 1px solid var(--rule);
+}
+
+.pillar-card:last-child {
+  border-right: none;
+}
+
+.pillar-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+  margin-bottom: 0.85rem;
+  display: block;
+}
+
+.pillar-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.65rem;
+  color: var(--ink);
+}
+
+.pillar-card p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.89rem;
+}
+
+/* ==========================================================================
+   02 · Narrative & Trauma Parallels
+   ========================================================================== */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 2.4rem;
+  align-items: start;
+}
+
+.story-prose p {
+  color: var(--ink-muted);
+  margin: 0 0 1.05rem;
+  font-size: 0.96rem;
+}
+
+.story-prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.story-prose p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.7rem;
+  line-height: 0.82;
+  padding-right: 0.55rem;
+  padding-top: 0.25rem;
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+.evils-ledger {
+  margin: 1.4rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.evils-title {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.65rem;
+}
+
+.evils-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.evil-chip {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  padding: 0.22rem 0.52rem;
+  border: 1px solid var(--rule);
+  background-color: var(--paper-plate);
+  color: var(--ink);
+}
+
+.story-plate {
+  margin: 1.35rem 0 0;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+  cursor: pointer;
+}
+
+.story-plate img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.story-plate figcaption {
+  padding: 0.58rem 0.85rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Archival Tables */
+.table-wrap {
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+  overflow-x: auto;
+}
+
+.gdd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.gdd-table th {
+  text-align: left;
+  padding: 0.8rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background-color: var(--paper-alt);
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+
+.gdd-table td {
+  padding: 0.78rem 0.95rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-muted);
+  vertical-align: top;
+}
+
+.gdd-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.gdd-table tbody tr:hover {
+  background-color: var(--paper);
+}
+
+.td-strong {
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+.td-boss {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--crimson) !important;
+  font-weight: 700;
+}
+
+.td-boss small {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   03 · Core Gameplay Loop & Controls
+   ========================================================================== */
+.loop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+  margin-bottom: 1.8rem;
+}
+
+.loop-step {
+  padding: 1.45rem 1.3rem;
+  border-right: 1px solid var(--rule);
+}
+
+.loop-step:last-child {
+  border-right: none;
+}
+
+.loop-index {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--crimson);
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+}
+
+.loop-step h4 {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+}
+
+.loop-step p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+}
+
+.controls-bar {
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+  padding: 1.15rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.controls-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin: 0;
+}
+
+.keycaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  background-color: var(--paper);
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   04 · Interactive GDD Systems Index (Archival Tabs)
+   ========================================================================== */
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 2rem;
+}
+
+.tab-btn {
+  padding: 0.78rem 1.25rem;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+}
+
+.tab-btn.active {
+  background-color: var(--paper-plate);
+  border-color: var(--rule-strong);
+  border-bottom: 1px solid var(--paper-plate);
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Weapons Grid */
+.weapons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule-strong);
+  border-left: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+}
+
+.weapon-card {
+  padding: 1.45rem;
+  border-right: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.weapon-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.weapon-tier {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.weapon-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.elem-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.18rem 0.48rem;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.elem-nature { color: var(--olive); }
+.elem-phys   { color: var(--ochre); }
+.elem-fire   { color: var(--crimson); }
+.elem-light  { color: var(--slate); }
+.elem-chaos  { color: var(--plum); }
+
+.weapon-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.weapon-stats span {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0.15rem 0.48rem;
+}
+
+.weapon-special {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+}
+
+.weapon-evo {
+  margin-top: auto;
+  padding: 0.6rem 0.78rem;
+  border-left: 2px solid var(--crimson);
+  background-color: var(--paper);
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.weapon-evo strong {
+  color: var(--crimson);
+}
+
+/* Bosses Grid */
+.bosses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--rule-strong);
+  border-left: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+}
+
+.boss-card {
+  padding: 1.55rem;
+  border-right: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.boss-card--final {
+  grid-column: 1 / -1;
+  background-color: var(--paper);
+}
+
+.boss-act {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.boss-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin: 0.25rem 0 0.2rem;
+  color: var(--ink);
+}
+
+.boss-theme {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  margin: 0 0 0.85rem;
+}
+
+.boss-meta {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+}
+
+.boss-meta strong {
+  color: var(--ink);
+}
+
+/* Dual Grid for Tables */
+.dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem;
+}
+
+.sub-heading {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin: 0 0 0.75rem;
+}
+
+.rarity {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.12rem 0.42rem;
+  border: 1px solid currentColor;
+}
+
+.r-legendary { color: var(--ochre); }
+.r-epic      { color: var(--plum); }
+.r-rare      { color: var(--slate); }
+
+.status-done { font-family: var(--font-mono); color: var(--olive); font-size: 0.73rem; font-weight: 600; }
+.status-wip  { font-family: var(--font-mono); color: var(--ochre); font-size: 0.73rem; font-weight: 600; }
+
+/* ==========================================================================
+   05 · Exhibition Plates (Visual Gallery)
+   ========================================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.gallery-item {
+  margin: 0;
+  background-color: var(--paper-plate);
+  border: 1px solid var(--rule-strong);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-item--wide {
+  grid-column: span 2;
+}
+
+.gallery-thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #141210;
+  border-bottom: 1px solid var(--rule);
+}
+
+.gallery-thumb--paper {
+  background-color: var(--paper-plate);
+}
+
+.gallery-thumb--paper img {
+  mix-blend-mode: multiply;
+}
+
+.gallery-item--wide .gallery-thumb {
+  aspect-ratio: 16 / 9;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gallery-item:hover .gallery-thumb img {
+  transform: scale(1.03);
+}
+
+.gallery-item figcaption {
+  padding: 0.8rem 0.95rem;
+}
+
+.plate-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 0.2rem;
+}
+
+.gallery-item strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.gallery-item span.plate-desc {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   06 · Art, Audio & Field Note (Devlog)
+   ========================================================================== */
+.art-audio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+  margin-bottom: 2rem;
+}
+
+.info-card {
+  padding: 1.8rem;
+}
+
+.info-card:first-child {
+  border-right: 1px solid var(--rule-strong);
+}
+
+.info-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.bullet-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--ink-muted);
+  font-size: 0.91rem;
+}
+
+.bullet-list strong {
+  color: var(--ink);
+}
+
+.palette-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.3rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
+  background-color: var(--paper);
+  padding: 0.24rem 0.55rem;
+}
+
+.swatch i {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  border: 1px solid rgba(24, 21, 18, 0.25);
+}
+
+/* Devlog Block */
+.devlog-card {
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+  padding: 1.85rem;
+}
+
+.devlog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.devlog-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.devlog-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  margin: 0.35rem 0 0;
+  color: var(--ink);
+}
+
+.devlog-card p {
+  margin: 0 0 1.35rem;
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+  max-width: 780px;
+}
+
+.devlog-images {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.devlog-images figure {
+  margin: 0;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper);
+  cursor: pointer;
+}
+
+.devlog-images img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.devlog-images figcaption {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Colophon Footer
+   ========================================================================== */
+.footer {
+  padding: 2.6rem 0 3.2rem;
+  background-color: var(--paper);
+  border-top: 2px solid var(--rule-strong);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.footer-credit strong {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.footer-credit span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+/* ==========================================================================
+   Archival Lightbox Modal
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: rgba(24, 21, 18, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-content {
+  max-width: min(1080px, 92vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.lightbox-content img {
+  max-height: 78vh;
+  max-width: 100%;
+  border: 1px solid var(--paper);
+  background-color: var(--paper-plate);
+}
+
+.lightbox-caption {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+  text-align: center;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  width: 42px;
+  height: 42px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--paper);
+}
+
+.lightbox-close { top: 20px; right: 24px; }
+.lightbox-prev  { left: 20px; top: 50%; transform: translateY(-50%); }
+.lightbox-next  { right: 20px; top: 50%; transform: translateY(-50%); }
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-masthead,
+  .section-header,
+  .story-grid,
+  .dual-grid,
+  .art-audio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-desc {
+    justify-self: start;
+  }
+
+  .info-card:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .pillars-grid,
+  .loop-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pillar-card:nth-child(2),
+  .loop-step:nth-child(2) {
+    border-right: none;
+  }
+
+  .pillar-card:nth-child(1),
+  .pillar-card:nth-child(2),
+  .loop-step:nth-child(1),
+  .loop-step:nth-child(2) {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .weapons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .spec-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .spec-card {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .masthead-meta {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 59px;
+    left: 0;
+    right: 0;
+    background-color: var(--paper);
+    border-bottom: 1px solid var(--rule-strong);
+    flex-direction: column;
+    padding: 1rem 1.5rem 1.4rem;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-pdf-btn {
+    display: none;
+  }
+
+  .spec-strip,
+  .pillars-grid,
+  .loop-grid,
+  .weapons-grid,
+  .bosses-grid,
+  .gallery-grid,
+  .devlog-images {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar-card,
+  .loop-step,
+  .spec-card {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pillar-card:last-child,
+  .loop-step:last-child,
+  .spec-card:last-child {
+    border-bottom: none;
+  }
+
+  .gallery-item--wide {
+    grid-column: span 1;
+  }
+}

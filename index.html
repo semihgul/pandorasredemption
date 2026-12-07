@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pandora's Redemption — Game Design Document &amp; Archive</title>
+  <meta name="description" content="Pandora's Redemption is a 3D Greek-mythology psychological roguelite bullet-heaven shooter built in Unreal Engine (C++ &amp; Blueprints) by Semih Gül." />
+  <meta property="og:title" content="Pandora's Redemption — GDD Archive" />
+  <meta property="og:description" content="Face the evils within. A mythological psychological bullet-heaven roguelite built in Unreal Engine by Semih Gül." />
+  <meta property="og:image" content="./assets/images/pcg_out.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Editorial Masthead Navigation -->
+  <header class="navbar">
+    <div class="masthead-meta">
+      <div class="container masthead-meta-inner">
+        <span data-i18n="meta.left">GDD Archive · Edition 2026 · Solo Graduation Project</span>
+        <span>Unreal Engine · C++ &amp; Blueprints · PC (Steam)</span>
+      </div>
+    </div>
+
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-rune" aria-hidden="true">Ψ</span>
+        <span>Pandora's Redemption</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#trailer" data-i18n="nav.trailer">Trailer</a></li>
+        <li><a href="#overview" data-i18n="nav.overview">Overview</a></li>
+        <li><a href="#story" data-i18n="nav.story">Narrative</a></li>
+        <li><a href="#gameplay" data-i18n="nav.gameplay">Gameplay</a></li>
+        <li><a href="#systems" data-i18n="nav.systems">Systems</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Plates</a></li>
+        <li><a href="#devlog" data-i18n="nav.devlog">Devlog</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="tr" type="button">TR</button>
+        </div>
+        <a href="./SemihGul_Final_GDD.pdf" target="_blank" rel="noopener" class="nav-pdf-btn" data-i18n="nav.pdf">Full GDD ↗</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Masthead + Trailer Screening -->
+    <section class="hero" id="trailer">
+      <div class="container">
+        <div class="hero-masthead">
+          <div class="hero-copy">
+            <p class="kicker" data-i18n="hero.kicker">Cat. No. 01 — Bullet-Heaven Roguelite · Psychological Fantasy</p>
+
+            <h1 class="hero-title"><em>Pandora's</em><br />Redemption</h1>
+
+            <blockquote class="hero-quote" data-i18n="hero.quote">
+              “There was one more thing in the box. It was the most dangerous of all. Hope.”
+            </blockquote>
+
+            <p class="hero-lead" data-i18n="hero.lead">
+              A third-person psychological fantasy action shooter inspired by Greek mythology's Pandora's Box. Through an experimental procedure called <strong>Mneme Therapy</strong>, Pandora confronts her real-world traumas manifested as ancient evils inside <strong>The World of Elpis</strong>.
+            </p>
+
+            <div class="cta-group">
+              <button class="btn btn-primary" id="heroPlayBtn" type="button" data-i18n="hero.watchBtn">▶ Watch Teaser</button>
+              <a class="btn btn-secondary" href="./SemihGul_Final_GDD.pdf" target="_blank" rel="noopener" data-i18n="hero.gddBtn">Download GDD (PDF)</a>
+              <a class="btn btn-ghost" href="https://github.com/semihgul/pandorasredemption" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn btn-ghost" href="https://semihgll.space/game/pandoras-redemption" target="_blank" rel="noopener" data-i18n="hero.portfolioBtn">Portfolio ↗</a>
+            </div>
+          </div>
+
+          <figure class="hero-etching" data-lightbox="./assets/images/cover.webp" data-caption="Fig. 00 — Original Hand-Drawn Greek Ink Illustration by Semih Gül">
+            <img src="./assets/images/cover.webp" alt="Original hand-drawn Greek temple and warrior ink illustration" />
+            <figcaption>
+              <span>FIG. 00 — KEY INK STUDY</span>
+              <span>SEMIH GÜL</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Archival Screening Room -->
+        <div class="screening-block">
+          <div class="trailer-frame">
+            <div class="trailer-header">
+              <span><span class="trailer-dot"></span><span data-i18n="hero.trailerLabel">Screening Room · Official Gameplay Teaser</span></span>
+              <span>1080P · MP4 · UNREAL ENGINE</span>
+            </div>
+            <div class="video-wrapper">
+              <video
+                id="trailerVideo"
+                controls
+                preload="metadata"
+                playsinline
+                poster="./assets/images/pcg_out.webp"
+              >
+                <source src="./PRTrailer.mp4" type="video/mp4" />
+                Your browser does not support the HTML5 video element.
+              </video>
+              <div class="video-overlay" id="videoOverlay" role="button" tabindex="0" aria-label="Play teaser trailer">
+                <span class="play-stamp">
+                  <span class="play-triangle" aria-hidden="true"></span>
+                  <span data-i18n="hero.playOverlay">Play Teaser Trailer</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ruled Spec Ledger -->
+          <div class="spec-strip">
+            <div class="spec-card">
+              <span class="spec-label" data-i18n="spec.genreLabel">Genre</span>
+              <span class="spec-value" data-i18n="spec.genreVal">Bullet-Heaven Roguelite</span>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label" data-i18n="spec.platformLabel">Target Platform</span>
+              <span class="spec-value">PC (Steam)</span>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label" data-i18n="spec.engineLabel">Engine &amp; Stack</span>
+              <span class="spec-value">Unreal Engine · C++ / BP / PCG</span>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label" data-i18n="spec.runLabel">Session Length</span>
+              <span class="spec-value" data-i18n="spec.runVal">15–25 min · 3–4 Arenas</span>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label" data-i18n="spec.refsLabel">Comparable Titles</span>
+              <span class="spec-value">Vampire Survivors · Hades · Megabonk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="meander-bar" aria-hidden="true"></div>
+
+    <!-- 01 · Overview & Core Pillars -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="overview.eyebrow">Section 01 · Game Overview</span>
+            <h2 class="section-title" data-i18n="overview.title">Four Core Design Pillars</h2>
+          </div>
+          <p class="section-desc" data-i18n="overview.desc">
+            Every mechanic, weapon evolution, and boss encounter bridges ancient Greek myth with modern psychological healing.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">I · PSYCHE</span>
+            <h3 data-i18n="pillars.p1Title">Psychological Depth</h3>
+            <p data-i18n="pillars.p1Desc">Every enemy family and boss is a direct metaphor for real-world trauma—loss, emptiness, ego, and identity crisis.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">II · MYTHOS</span>
+            <h3 data-i18n="pillars.p2Title">Mythos-Driven Gameplay</h3>
+            <p data-i18n="pillars.p2Desc">Pandora's Box evils, Olympian weapons, and ancient Greek beliefs are woven directly into combat and evolution rules.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">III · MASTERY</span>
+            <h3 data-i18n="pillars.p3Title">Progressive Mastery</h3>
+            <p data-i18n="pillars.p3Desc">Learn attack patterns, harvest elemental Soul Stones (Psykhe), and invest Psyche Essence into permanent meta unlocks.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">IV · CATHARSIS</span>
+            <h3 data-i18n="pillars.p4Title">Cathartic Combat</h3>
+            <p data-i18n="pillars.p4Desc">Fast, rhythmic auto-firing bullet-heaven action elevated by player-triggered active skills (Q/E) and precision dashes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Narrative & Trauma Parallels -->
+    <section class="section section-alt" id="story">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="story.eyebrow">Section 02 · Narrative &amp; Theme</span>
+            <h2 class="section-title" data-i18n="story.title">Mneme Therapy &amp; The World of Elpis</h2>
+          </div>
+          <p class="section-desc" data-i18n="story.desc">
+            “The evils didn't find you. You were carrying them.”
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-prose">
+            <p data-i18n="story.p1">
+              <strong>Pandora</strong> is a young woman in the modern world weighed down by unresolved traumas. After traditional therapies fail to restore her happiness, she turns to an unconventional psychotherapist named <strong>Epimetheus</strong>, who enrolls her in an experimental treatment called <strong>Mneme Therapy</strong>.
+            </p>
+            <p data-i18n="story.p2">
+              During each session, Pandora enters a mythological realm buried in her subconscious — <strong>The World of Elpis</strong> — where the ten evils of Pandora's Box have taken physical form. Confronting waves of manifestations and defeating their ruling deities becomes her path toward redemption.
+            </p>
+
+            <div class="evils-ledger">
+              <p class="evils-title" data-i18n="story.evilsTitle">Ten Evils of Pandora's Box</p>
+              <div class="evils-chips">
+                <span class="evil-chip">Ponos · Pain</span>
+                <span class="evil-chip">Limos · Hunger</span>
+                <span class="evil-chip">Algos · Ache</span>
+                <span class="evil-chip">Ania · Grief</span>
+                <span class="evil-chip">Hybris · Pride</span>
+                <span class="evil-chip">Phthonos · Envy</span>
+                <span class="evil-chip">Apate · Deceit</span>
+                <span class="evil-chip">Dysnomia · Chaos</span>
+                <span class="evil-chip">Geras · Old Age</span>
+                <span class="evil-chip">Eris · Discord</span>
+              </div>
+            </div>
+
+            <figure class="story-plate" data-lightbox="./assets/images/character.webp" data-caption="Fig. 01 — Pandora Stylized 3D Protagonist Model">
+              <img src="./assets/images/character.webp" alt="Pandora 3D protagonist model" loading="lazy" />
+              <figcaption>
+                <span data-i18n="story.capChar">FIG. 01 · PANDORA 3D CHARACTER MODEL</span>
+                <span>UNREAL ENGINE</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="table-wrap">
+            <table class="gdd-table">
+              <thead>
+                <tr>
+                  <th data-i18n="story.thTrauma">Real-World Trauma</th>
+                  <th data-i18n="story.thElpis">Elpis Manifestation</th>
+                  <th data-i18n="story.thBoss">Boss Form</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-strong" data-i18n="trauma.t1">Loss &amp; Grief</td>
+                  <td>Ponos' Skeletons</td>
+                  <td class="td-boss">Thanatos <small>(Death)</small></td>
+                </tr>
+                <tr>
+                  <td class="td-strong" data-i18n="trauma.t2">Financial Hardship</td>
+                  <td>Limos' Greedy Spirits</td>
+                  <td class="td-boss">Penia <small>(Poverty)</small></td>
+                </tr>
+                <tr>
+                  <td class="td-strong" data-i18n="trauma.t3">Chronic Illness</td>
+                  <td>Algos' Corrupted Creatures</td>
+                  <td class="td-boss">Nosos <small>(Disease)</small></td>
+                </tr>
+                <tr>
+                  <td class="td-strong" data-i18n="trauma.t4">Inner Emptiness</td>
+                  <td>Ania's Shadows</td>
+                  <td class="td-boss">Oizys <small>(Misery)</small></td>
+                </tr>
+                <tr>
+                  <td class="td-strong" data-i18n="trauma.t5">Ego &amp; Loneliness</td>
+                  <td>Hybris' Corrupted Knights</td>
+                  <td class="td-boss">Nemesis <small>(Revenge)</small></td>
+                </tr>
+                <tr>
+                  <td class="td-strong" data-i18n="trauma.t6">Jealousy &amp; Inadequacy</td>
+                  <td>Phthonos' Poisonous Harpies</td>
+                  <td class="td-boss">Zelus <small>(Rivalry)</small></td>
+                </tr>
+                <tr>
+                  <td class="td-strong" data-i18n="trauma.t7">Identity Crisis</td>
+                  <td>Dysnomia's Chaos Beings</td>
+                  <td class="td-boss">Eris <small>(Discord)</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Core Gameplay Loop & Controls -->
+    <section class="section" id="gameplay">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="gameplay.eyebrow">Section 03 · Core Loop</span>
+            <h2 class="section-title" data-i18n="gameplay.title">Auto-Shooter Flow &amp; Active Skills</h2>
+          </div>
+          <p class="section-desc" data-i18n="gameplay.desc">
+            Each 15–25 minute therapy session spans 3–4 arenas, 3–4 mini-bosses, and 1 act boss — pushing positioning, soul harvesting, and weapon evolutions.
+          </p>
+        </div>
+
+        <div class="loop-grid">
+          <div class="loop-step">
+            <span class="loop-index">01</span>
+            <h4 data-i18n="loop.s1Title">Start Therapy Session</h4>
+            <p data-i18n="loop.s1Desc">Choose your starting weapon and passive relic before entering The World of Elpis.</p>
+          </div>
+          <div class="loop-step">
+            <span class="loop-index">02</span>
+            <h4 data-i18n="loop.s2Title">Arena Combat &amp; Souls</h4>
+            <p data-i18n="loop.s2Desc">Auto-fire at incoming waves, weave through bullet-hell patterns, and collect orbiting elemental souls.</p>
+          </div>
+          <div class="loop-step">
+            <span class="loop-index">03</span>
+            <h4 data-i18n="loop.s3Title">Temple Spawns &amp; Boss</h4>
+            <p data-i18n="loop.s3Desc">Approach the temple (“Will You Release the Evil?”) to trigger elite waves and the act boss.</p>
+          </div>
+          <div class="loop-step">
+            <span class="loop-index">04</span>
+            <h4 data-i18n="loop.s4Title">Evolve &amp; Meta Progress</h4>
+            <p data-i18n="loop.s4Desc">Claim Evolve Stones &amp; Epic relics to push deeper, or spend Psyche Essence permanently after death.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <h3 class="controls-title" data-i18n="controls.title">PC Controls</h3>
+          <div class="keycaps">
+            <span class="key-item"><kbd>WASD</kbd> <span data-i18n="controls.move">Move</span></span>
+            <span class="key-item"><kbd>Mouse</kbd> <span data-i18n="controls.aim">Aim + Auto-Attack</span></span>
+            <span class="key-item"><kbd>Space</kbd> <span data-i18n="controls.dash">Dash / Dodge</span></span>
+            <span class="key-item"><kbd>Q</kbd> <kbd>E</kbd> <span data-i18n="controls.skills">Active Skills</span></span>
+            <span class="key-item"><kbd>R</kbd> <span data-i18n="controls.interact">Temple Interact</span></span>
+            <span class="key-item"><kbd>Tab</kbd> <span data-i18n="controls.inv">Inventory / Stats</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Interactive GDD Systems Index -->
+    <section class="section section-alt" id="systems">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="systems.eyebrow">Section 04 · Systems Index</span>
+            <h2 class="section-title" data-i18n="systems.title">Combat &amp; Progression Reference</h2>
+          </div>
+          <p class="section-desc" data-i18n="systems.desc">
+            Explore the core arsenal, multi-phase bosses, elemental soul stones, passive relics, and meta progression.
+          </p>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="weapons" data-i18n="tabs.weapons">I. Weapons &amp; Evolutions</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="bosses" data-i18n="tabs.bosses">II. Act Bosses (5)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="elements" data-i18n="tabs.elements">III. Elements &amp; Souls</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="passives" data-i18n="tabs.passives">IV. Passives &amp; Meta</button>
+        </div>
+
+        <!-- TAB 1: Weapons -->
+        <div class="tab-panel active" id="tab-weapons" role="tabpanel">
+          <div class="weapons-grid">
+            <article class="weapon-card">
+              <div class="weapon-top">
+                <div>
+                  <span class="weapon-tier">Tier 1 · Starter</span>
+                  <h3>Thyrsus</h3>
+                </div>
+                <span class="elem-tag elem-nature">Nature</span>
+              </div>
+              <div class="weapon-stats">
+                <span>DMG 15</span><span>SPD 1.2/s</span><span>MAX LV 8</span>
+              </div>
+              <p class="weapon-special">Dionysus' Staff fires purple leaf-trailed orbs. Every 4th hit leaves ensnaring vines that slow enemies.</p>
+              <div class="weapon-evo"><strong>→ Keryx (Hermes' Caduceus):</strong> +50% speed &amp; adds Teleport Strike.</div>
+            </article>
+
+            <article class="weapon-card">
+              <div class="weapon-top">
+                <div>
+                  <span class="weapon-tier">Tier 1 · Starter</span>
+                  <h3>Kentauros Bow</h3>
+                </div>
+                <span class="elem-tag elem-phys">Physical</span>
+              </div>
+              <div class="weapon-stats">
+                <span>DMG 25</span><span>SPD 0.8/s</span><span>CRIT 2.0x</span>
+              </div>
+              <p class="weapon-special">20% base crit chance; each critical hit stacks +5% bonus damage (up to 5x).</p>
+              <div class="weapon-evo"><strong>→ Apollo's Golden Bow:</strong> Sun arrows, +2 penetration &amp; burn DoT.</div>
+            </article>
+
+            <article class="weapon-card">
+              <div class="weapon-top">
+                <div>
+                  <span class="weapon-tier">Tier 1 · Starter</span>
+                  <h3>Xiphos</h3>
+                </div>
+                <span class="elem-tag elem-phys">Physical</span>
+              </div>
+              <div class="weapon-stats">
+                <span>DMG 20</span><span>SPD 2.0/s</span><span>MAX LV 8</span>
+              </div>
+              <p class="weapon-special">Spartan short sword that performs a rapid auto “dash-strike” toward the nearest threat.</p>
+              <div class="weapon-evo"><strong>→ Harpe (Perseus' Sickle):</strong> Every 3rd strike triggers Medusa petrify.</div>
+            </article>
+
+            <article class="weapon-card">
+              <div class="weapon-top">
+                <div>
+                  <span class="weapon-tier">Tier 2 · Magical</span>
+                  <h3>Hekate's Torch</h3>
+                </div>
+                <span class="elem-tag elem-fire">Fire</span>
+              </div>
+              <div class="weapon-stats">
+                <span>DMG 18 (+8/s)</span><span>SPD 1.5/s</span><span>MAX LV 7</span>
+              </div>
+              <p class="weapon-special">Launches 3-way fire orbs leaving burn DoT; deals +50% bonus damage vs Ice foes.</p>
+              <div class="weapon-evo"><strong>→ Prometheus' Eternal Flame:</strong> Leaves permanent burning zones across the arena.</div>
+            </article>
+
+            <article class="weapon-card">
+              <div class="weapon-top">
+                <div>
+                  <span class="weapon-tier">Tier 2 · Magical</span>
+                  <h3>Zeus' Lightning</h3>
+                </div>
+                <span class="elem-tag elem-light">Lightning</span>
+              </div>
+              <div class="weapon-stats">
+                <span>DMG 30</span><span>SPD 0.6/s</span><span>MAX LV 7</span>
+              </div>
+              <p class="weapon-special">Arcs chain lightning across the 3 nearest enemies; +100% damage vs wet/water targets.</p>
+              <div class="weapon-evo"><strong>→ Keraunos (Godkiller):</strong> Unleashes a screen-wide lightning storm.</div>
+            </article>
+
+            <article class="weapon-card">
+              <div class="weapon-top">
+                <div>
+                  <span class="weapon-tier">Tier 2 · Magical</span>
+                  <h3>Khrysomallos Staff</h3>
+                </div>
+                <span class="elem-tag elem-chaos">Chaos</span>
+              </div>
+              <div class="weapon-stats">
+                <span>DMG 40</span><span>SPD 0.4/s</span><span>MAX LV 6</span>
+              </div>
+              <p class="weapon-special">Golden Fleece relic triggering random AoE blasts that shift element on every cast.</p>
+              <div class="weapon-evo"><strong>→ Tyche's Fate:</strong> Critical explosions with chance-based triple damage.</div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 2: Bosses -->
+        <div class="tab-panel" id="tab-bosses" role="tabpanel">
+          <div class="bosses-grid">
+            <article class="boss-card">
+              <span class="boss-act">Act I · Boss</span>
+              <h3>Thanatos, God of Death</h3>
+              <p class="boss-theme">Loss &amp; Grief (Ponos)</p>
+              <ul class="boss-meta">
+                <li><strong>Phases:</strong> Celestial skeleton scythe sweeps → winged dashes &amp; soul orbs → underworld portal summoning undead.</li>
+                <li><strong>Mechanic:</strong> Fallen enemy souls heal Thanatos — players must clear adds quickly.</li>
+                <li><strong>Drops:</strong> Thanatos Scythe (Epic) or Anodos Charm (+1 Revive).</li>
+              </ul>
+            </article>
+
+            <article class="boss-card">
+              <span class="boss-act">Act II · Boss</span>
+              <h3>Oizys, Goddess of Misery</h3>
+              <p class="boss-theme">Inner Emptiness &amp; Grief (Ania)</p>
+              <ul class="boss-meta">
+                <li><strong>Phases:</strong> Darkened arena visibility → mirror clones → total darkness where only Pandora's weapons glow in a labyrinth.</li>
+                <li><strong>Mechanic:</strong> Heavy hits apply “Despair Stacks” that reduce movement speed.</li>
+                <li><strong>Drops:</strong> Oizys Veil (Shadow immunity) or Nyx Orb (Evolve Stone).</li>
+              </ul>
+            </article>
+
+            <article class="boss-card">
+              <span class="boss-act">Act III · Boss</span>
+              <h3>Nemesis, Revenge &amp; Balance</h3>
+              <p class="boss-theme">Ego &amp; Loneliness (Hybris)</p>
+              <ul class="boss-meta">
+                <li><strong>Phases:</strong> Rapid winged sword combos → Balance state → celestial Libra scales platform puzzle.</li>
+                <li><strong>Mechanic:</strong> Higher run kill count strengthens Nemesis at spawn; dealing too much or too little DPS tips the scale.</li>
+                <li><strong>Drops:</strong> Nemesis Blade or Aegis Fragment (+20% Block).</li>
+              </ul>
+            </article>
+
+            <article class="boss-card">
+              <span class="boss-act">Act IV · Boss</span>
+              <h3>Eris, Goddess of Discord</h3>
+              <p class="boss-theme">Identity Crisis &amp; Chaos (Dysnomia)</p>
+              <ul class="boss-meta">
+                <li><strong>Phases:</strong> Golden Apple throws → arena splits into two platforms → multiplies into 3 Eris copies.</li>
+                <li><strong>Mechanic:</strong> Drops counterfeit power-ups that curse Pandora if collected.</li>
+                <li><strong>Drops:</strong> Golden Apple of Discord (Chaos power-up) or Crown of Strife (Epic).</li>
+              </ul>
+            </article>
+
+            <article class="boss-card boss-card--final">
+              <span class="boss-act">Final Act · Endgame</span>
+              <h3>Shadow of Elpis — Corrupted Hope</h3>
+              <p class="boss-theme">Pandora's Own Inner Darkness</p>
+              <ul class="boss-meta">
+                <li><strong>Phases:</strong> Luminous angelic form with deceptive strikes → mashup of all previous bosses' abilities → <em>Pandora's Box Opens</em> (survive a 2-minute onslaught of all evils).</li>
+                <li><strong>True Ending:</strong> Clearing the run without curses and with minimal deaths reveals <strong>True Elpis</strong> for a quiet, peaceful finale.</li>
+                <li><strong>Drop:</strong> Pandora's Blessing (New Game+ unlocker).</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 3: Elements, Soul Stones & Difficulty -->
+        <div class="tab-panel" id="tab-elements" role="tabpanel">
+          <div class="dual-grid">
+            <div>
+              <h3 class="sub-heading" data-i18n="sys.elemHeading">Element System</h3>
+              <div class="table-wrap">
+                <table class="gdd-table">
+                  <thead>
+                    <tr>
+                      <th>Element</th>
+                      <th>Strong vs</th>
+                      <th>Weak vs</th>
+                      <th>Mechanic</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="td-strong">Kryo (Ice)</td><td>Pyro</td><td>Pyro</td><td>Slow, DoT</td></tr>
+                    <tr><td class="td-strong">Pyro (Fire)</td><td>Kryo</td><td>Aqua</td><td>Burn, AoE</td></tr>
+                    <tr><td class="td-strong">Nekro (Death)</td><td>Holy</td><td>Holy</td><td>Life Steal, Undead</td></tr>
+                    <tr><td class="td-strong">Astra (Star)</td><td>Neutral</td><td>Erebos</td><td>Blind, Speed Boost</td></tr>
+                    <tr><td class="td-strong">Erebos (Dark)</td><td>Astra</td><td>Astra</td><td>Stealth, Fear</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 class="sub-heading" style="margin-top: 1.5rem;" data-i18n="sys.diffHeading">Difficulty Tiers</h3>
+              <div class="table-wrap">
+                <table class="gdd-table">
+                  <thead>
+                    <tr>
+                      <th>Tier</th>
+                      <th>Enemy Buff</th>
+                      <th>Drops</th>
+                      <th>Special Rule</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="td-strong">Elpis (Normal)</td><td>1x</td><td>1x</td><td>Tutorial friendly</td></tr>
+                    <tr><td class="td-strong">Ponos (Hard)</td><td>1.5x HP/DMG</td><td>1.3x</td><td>Elite spawn +20%</td></tr>
+                    <tr><td class="td-strong">Tartarus (Nightmare)</td><td>2x HP/DMG</td><td>2x</td><td>Forced curse</td></tr>
+                    <tr><td class="td-strong">Olympian (Mythic)</td><td>3x HP/DMG</td><td>3x</td><td>Boss heals each phase</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="sub-heading" data-i18n="sys.soulHeading">Soul Stone System (Psykhe)</h3>
+              <div class="table-wrap">
+                <table class="gdd-table">
+                  <thead>
+                    <tr>
+                      <th>Soul Stone</th>
+                      <th>Source</th>
+                      <th>Req.</th>
+                      <th>Unlocks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="td-strong">Kryo Psykhe</td><td>Ice Skeletons, Khione</td><td>100</td><td>Ice Wand, Boreas' Breath</td></tr>
+                    <tr><td class="td-strong">Pyro Psykhe</td><td>Lava Skeletons, Forgespawn</td><td>100</td><td>Fire Wand, Helios Spear</td></tr>
+                    <tr><td class="td-strong">Nekro Psykhe</td><td>Reapers, Shadow Beings</td><td>150</td><td>Bone, Shadow, Spirit</td></tr>
+                    <tr><td class="td-strong">Astra Psykhe</td><td>Boss Enemies</td><td>50</td><td>Lightning, Epic Weapons</td></tr>
+                    <tr><td class="td-strong">Khaos Psykhe</td><td>Eris' Minions</td><td>200</td><td>Chaos Wand, Pandora's Orb</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-top: 0.9rem; font-size: 0.86rem; color: var(--ink-muted);" data-i18n="sys.soulNote">
+                Enemies have a 70% chance to drop their elemental soul, which physically orbits Pandora. Reaching the threshold opens the <strong>Soul Altar</strong> to unlock new weapon categories; bosses guarantee Epic/Legendary weapon souls.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Passives & Meta Progression -->
+        <div class="tab-panel" id="tab-passives" role="tabpanel">
+          <div class="dual-grid">
+            <div>
+              <h3 class="sub-heading" data-i18n="sys.passiveHeading">Key Passive Relics (GDD Status)</h3>
+              <div class="table-wrap">
+                <table class="gdd-table">
+                  <thead>
+                    <tr>
+                      <th>Relic</th>
+                      <th>Effect</th>
+                      <th>Rarity</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="td-strong">Gordios Desmoi</td><td>+1 Weapon Slot (max 8→9)</td><td><span class="rarity r-legendary">Legendary</span></td><td><span class="status-done">Done</span></td></tr>
+                    <tr><td class="td-strong">Aigis (Athena's Shield)</td><td>15% Block Chance, Counter-attack</td><td><span class="rarity r-legendary">Legendary</span></td><td><span class="status-done">Done</span></td></tr>
+                    <tr><td class="td-strong">Persona tou Thanatou</td><td>Stealth, First Hit +100% DMG</td><td><span class="rarity r-legendary">Legendary</span></td><td><span class="status-done">Done</span></td></tr>
+                    <tr><td class="td-strong">Biblos Magikos</td><td>+1 Projectile to spells, Magic Find +10%</td><td><span class="rarity r-epic">Epic</span></td><td><span class="status-done">Done</span></td></tr>
+                    <tr><td class="td-strong">Ikara Pterygon</td><td>Move Speed +20%, Dash (3s CD)</td><td><span class="rarity r-rare">Rare</span></td><td><span class="status-done">Done</span></td></tr>
+                    <tr><td class="td-strong">Psyche Kamanon</td><td>Spell DMG +15%, Cooldown -5%</td><td><span class="rarity r-rare">Rare</span></td><td><span class="status-wip">In Progress</span></td></tr>
+                    <tr><td class="td-strong">Diadem Basileos</td><td>XP Gain +20%, Gold +25%</td><td><span class="rarity r-epic">Epic</span></td><td><span class="status-wip">In Progress</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="sub-heading" data-i18n="sys.metaHeading">Meta Progression (Psyche Essence)</h3>
+              <div class="table-wrap">
+                <table class="gdd-table">
+                  <thead>
+                    <tr>
+                      <th>Permanent Unlock</th>
+                      <th>Cost</th>
+                      <th>Effect</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="td-strong">Hermes Blessing</td><td>300 Ψ</td><td>Starting Move Speed +10%</td></tr>
+                    <tr><td class="td-strong">Hades' Boon</td><td>400 Ψ</td><td>Revive on first death (once)</td></tr>
+                    <tr><td class="td-strong">+1 Starting Weapon Slot</td><td>500 Ψ</td><td>Start every session with 2 weapons</td></tr>
+                    <tr><td class="td-strong">Athena's Wisdom</td><td>600 Ψ</td><td>First boss guarantees Epic drop</td></tr>
+                    <tr><td class="td-strong">Zeus' Favor</td><td>1,000 Ψ</td><td>Starting lightning strike ability</td></tr>
+                    <tr><td class="td-strong">Unlock Mythic Difficulty</td><td>2,000 Ψ</td><td>NG+, enemy 2x HP, 2x drops</td></tr>
+                    <tr><td class="td-strong">Pandora's True Form</td><td>5,000 Ψ</td><td>Alternate skin + higher base stats</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Visual Showcase Plates -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="gallery.eyebrow">Section 05 · Exhibition Plates</span>
+            <h2 class="section-title" data-i18n="gallery.title">3D Assets, Enemies &amp; In-Game UI</h2>
+          </div>
+          <p class="section-desc" data-i18n="gallery.desc">
+            All 3D models, textures, UI illustrations, and environments crafted solo for the Unreal Engine prototype. Click any plate to inspect.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-item--wide" data-lightbox="./assets/images/pcg_overview.webp" data-caption="Plate 01 — Procedural Arena Layout (stone walls, columns, trees &amp; temple zones)">
+            <div class="gallery-thumb">
+              <img src="./assets/images/pcg_overview.webp" alt="Procedural arena overview" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="plate-code">PLATE 01 · ENVIRONMENT</span>
+              <strong data-i18n="gal.g1Title">Procedural Arena Overview</strong>
+              <span class="plate-desc" data-i18n="gal.g1Desc">PCG-generated arena perimeter, trees &amp; temple zones</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item--wide" data-lightbox="./assets/images/main_menu.webp" data-caption="Plate 02 — Completed In-Game Main Menu (hand-drawn Greek ink aesthetic)">
+            <div class="gallery-thumb gallery-thumb--paper">
+              <img src="./assets/images/main_menu.webp" alt="Pandora's Redemption main menu UI" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="plate-code">PLATE 02 · INTERFACE</span>
+              <strong data-i18n="gal.g2Title">Main Menu UI</strong>
+              <span class="plate-desc" data-i18n="gal.g2Desc">Minimalist hand-drawn ink &amp; Ionic script presentation</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox="./assets/images/character.webp" data-caption="Plate 03 — Pandora Protagonist 3D Model">
+            <div class="gallery-thumb">
+              <img src="./assets/images/character.webp" alt="Pandora 3D model" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="plate-code">PLATE 03 · CHARACTER</span>
+              <strong>Pandora</strong>
+              <span class="plate-desc" data-i18n="gal.g3Desc">Protagonist 3D Model</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox="./assets/images/enemy_ice.webp" data-caption="Plate 04 — Kryo Skeletos (Ponos Family Ice Enemy)">
+            <div class="gallery-thumb">
+              <img src="./assets/images/enemy_ice.webp" alt="Kryo Skeletos ice skeleton enemy" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="plate-code">PLATE 04 · ENEMY</span>
+              <strong>Kryo Skeletos</strong>
+              <span class="plate-desc" data-i18n="gal.g4Desc">Ponos Family · Ice Enemy</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox="./assets/images/enemy_2.webp" data-caption="Plate 05 — Osteon Warrior (Ponos Family Undead Enemy)">
+            <div class="gallery-thumb">
+              <img src="./assets/images/enemy_2.webp" alt="Osteon skeleton warrior enemy" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="plate-code">PLATE 05 · ENEMY</span>
+              <strong>Osteon Warrior</strong>
+              <span class="plate-desc" data-i18n="gal.g5Desc">Ponos Family · Necrotic Enemy</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-lightbox="./assets/images/stone.webp" data-caption="Plate 06 — Psyche (Ψ) Carved Marble Rune Stone">
+            <div class="gallery-thumb">
+              <img src="./assets/images/stone.webp" alt="Psyche Greek rune stone 3D prop" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="plate-code">PLATE 06 · PROP</span>
+              <strong data-i18n="gal.g6Title">Psyche (Ψ) Rune Stone</strong>
+              <span class="plate-desc" data-i18n="gal.g6Desc">Carved Marble Environment Prop</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Art, Audio & Field Note (Devlog) -->
+    <section class="section section-alt" id="devlog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="devlog.eyebrow">Section 06 · Direction &amp; Field Notes</span>
+            <h2 class="section-title" data-i18n="devlog.title">Art, Audio &amp; Latest Devlog</h2>
+          </div>
+          <p class="section-desc" data-i18n="devlog.desc">
+            Greek vase silhouettes, marble bosses, adaptive tragic instrumentation, and Unreal Engine PCG workflows.
+          </p>
+        </div>
+
+        <div class="art-audio-grid">
+          <div class="info-card">
+            <h3 data-i18n="art.title">Visual &amp; UI Direction</h3>
+            <ul class="bullet-list">
+              <li data-i18n="art.l1"><strong>Style:</strong> 3D stylized, hand-drawn feel inspired by <em>Hades</em> and Greek red-black vase art.</li>
+              <li data-i18n="art.l2"><strong>Bosses:</strong> “Living Statue” animated marble aesthetic with ethereal ghostly particle trails.</li>
+              <li data-i18n="art.l3"><strong>UI &amp; Accessibility:</strong> Ionic Greek script, stone-carved weapon icons, floating Greek damage numerals, adjustable text, screen-shake toggle &amp; flash reduction.</li>
+            </ul>
+            <div class="palette-swatches" aria-label="Color palette">
+              <span class="swatch"><i style="background:#992620"></i>Terracotta</span>
+              <span class="swatch"><i style="background:#866123"></i>Ochre</span>
+              <span class="swatch"><i style="background:#2f5573"></i>Aegean</span>
+              <span class="swatch"><i style="background:#5d3e7a"></i>Elpis</span>
+              <span class="swatch"><i style="background:#181512"></i>Charcoal</span>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3 data-i18n="audio.title">Music &amp; Sound Design</h3>
+            <ul class="bullet-list">
+              <li data-i18n="audio.l1"><strong>Main &amp; Therapy Themes:</strong> Tragic-epic lyre &amp; drums in combat; calming ambient piano in Epimetheus' therapy office.</li>
+              <li data-i18n="audio.l2"><strong>Signature Boss Instruments:</strong> Thanatos (dirge choir), Oizys (hollow echoes), Nemesis (war drums), Eris (chaotic orchestra), Final Boss (Greek tragedy chorus).</li>
+              <li data-i18n="audio.l3"><strong>Combat SFX:</strong> Elemental hits (crackling fire, crystalline ice), soul release whooshes, deep boss gongs, and stone-click UI mechanisms.</li>
+            </ul>
+          </div>
+        </div>
+
+        <article class="devlog-card">
+          <div class="devlog-header">
+            <div>
+              <span class="devlog-meta">FIELD NOTE · V0.2.1 · 10 APRIL 2026</span>
+              <h3 data-i18n="devlog.entryTitle">Environment Element Design with Procedural Content Generation (PCG)</h3>
+            </div>
+            <span class="devlog-meta">UNREAL ENGINE PCG</span>
+          </div>
+          <p data-i18n="devlog.entryDesc">
+            Procedural colonnades, elevated walkways, and arena perimeter architecture built via custom Unreal Engine PCG spline graphs (<code>PCG_Bridge</code>), enabling rapid iteration across multiple mythological arenas while preserving handcrafted visual cohesion.
+          </p>
+          <div class="devlog-images">
+            <figure data-lightbox="./assets/images/pcg_out.webp" data-caption="Devlog v0.2.1 — Procedural Greek Colonnade &amp; Autumn Trees">
+              <img src="./assets/images/pcg_out.webp" alt="Procedural Greek colonnade in Unreal Engine" loading="lazy" />
+              <figcaption data-i18n="devlog.img1">Fig. A · PCG Colonnade Result</figcaption>
+            </figure>
+            <figure data-lightbox="./assets/images/pcg_2.webp" data-caption="Devlog v0.2.1 — Elevated Walkway Overlooking Arena Temple Domes">
+              <img src="./assets/images/pcg_2.webp" alt="Elevated walkway overlooking arena domes" loading="lazy" />
+              <figcaption data-i18n="devlog.img2">Fig. B · Elevated Colosseum Walkway</figcaption>
+            </figure>
+            <figure data-lightbox="./assets/images/pcg_graph.webp" data-caption="Devlog v0.2.1 — Unreal Engine PCG_Bridge Spline Sampler Graph">
+              <img src="./assets/images/pcg_graph.webp" alt="Unreal Engine PCG Graph editor screenshot" loading="lazy" />
+              <figcaption data-i18n="devlog.img3">Fig. C · Unreal Engine PCG Graph</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="meander-bar" aria-hidden="true"></div>
+
+  <!-- Colophon Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-credit">
+        <strong>Pandora's Redemption</strong>
+        <span data-i18n="footer.credit">Solo Digital Game Design Graduation Project by Semih Gül · Unreal Engine (C++ &amp; Blueprints)</span>
+      </div>
+      <div class="footer-links">
+        <a href="./SemihGul_Final_GDD.pdf" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="footer.pdf">Full GDD (PDF)</a>
+        <a href="https://github.com/semihgul/pandorasredemption" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+        <a href="https://semihgll.space/game/pandoras-redemption" target="_blank" rel="noopener" class="btn btn-ghost">semihgll.space ↗</a>
+        <a href="#top" class="btn btn-ghost" data-i18n="footer.top">↑ Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Archival Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <button class="lightbox-close" id="lbClose" type="button" aria-label="Close">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+    <div class="lightbox-content">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-caption" id="lbCaption"></div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lbNext" type="button" aria-label="Next">›</button>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
