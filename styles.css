@@ -148,7 +148,7 @@ code {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.05rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -387,10 +387,11 @@ code {
 
 .trailer-header {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.62rem 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0 1rem 0 0;
   background-color: var(--paper-plate);
   border-bottom: 1px solid var(--rule-strong);
   font-family: var(--font-mono);
@@ -398,6 +399,64 @@ code {
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink);
+}
+
+.reel-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.reel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.05rem;
+  border: none;
+  border-right: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.reel-btn:hover {
+  color: var(--ink);
+  background-color: var(--paper-alt);
+}
+
+.reel-btn.active {
+  background-color: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.reel-btn .trailer-dot {
+  margin-right: 0.1rem;
+  opacity: 0.32;
+}
+
+.reel-btn.active .trailer-dot {
+  opacity: 1;
+}
+
+.reel-duration {
+  font-size: 0.66rem;
+  opacity: 0.7;
+  padding-left: 0.25rem;
+}
+
+.reel-spec {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0;
+  color: var(--ink-soft);
+  font-size: 0.68rem;
 }
 
 .trailer-dot {
@@ -413,6 +472,16 @@ code {
   position: relative;
   aspect-ratio: 16 / 9;
   background: #12100e;
+}
+
+.reel-pane {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.reel-pane.active {
+  display: block;
 }
 
 .video-wrapper video {
@@ -841,6 +910,38 @@ kbd {
   color: var(--ink);
 }
 
+.gameplay-reel-strip {
+  margin-top: 1.25rem;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.gameplay-reel-copy {
+  max-width: 680px;
+}
+
+.gameplay-reel-copy strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.gameplay-reel-copy p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
 /* ==========================================================================
    04 · Interactive GDD Systems Index (Archival Tabs)
    ========================================================================== */
@@ -1072,7 +1173,165 @@ kbd {
 .status-wip  { font-family: var(--font-mono); color: var(--ochre); font-size: 0.73rem; font-weight: 600; }
 
 /* ==========================================================================
-   05 · Exhibition Plates (Visual Gallery)
+   05 · Steam Storefront Kit (Capsules & Widescreen Captures)
+   ========================================================================== */
+.steam-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.steam-group-head .sub-heading {
+  margin: 0;
+}
+
+.steam-group-head--spaced {
+  margin-top: 2.8rem;
+}
+
+.steam-group-meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.steam-capsules-layout {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.steam-capsules-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.steam-capsules-subrow {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.capsule-card {
+  margin: 0;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-plate);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.capsule-stage {
+  position: relative;
+  background-color: #161310;
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.capsule-card--main .capsule-stage {
+  aspect-ratio: 616 / 353;
+}
+
+.capsule-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.capsule-stage--small {
+  padding: 1.25rem 1rem;
+  background-color: var(--paper-alt);
+}
+
+.capsule-stage--small img {
+  max-width: 231px;
+  height: auto;
+  border: 1px solid var(--rule-strong);
+}
+
+.capsule-stage--vertical {
+  padding: 0;
+  background-color: #161310;
+}
+
+.capsule-stage--vertical img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.capsule-card:hover .capsule-stage img {
+  transform: scale(1.025);
+}
+
+.capsule-card figcaption {
+  padding: 0.78rem 0.95rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.capsule-card strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.capsule-spec {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  background-color: var(--paper);
+  padding: 0.14rem 0.42rem;
+  white-space: nowrap;
+}
+
+.steam-shots-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
+}
+
+.steam-shot--hero {
+  grid-column: span 3;
+}
+
+.steam-shot--hero .gallery-thumb {
+  aspect-ratio: 21 / 10;
+}
+
+.steam-shot--tri {
+  grid-column: span 2;
+}
+
+.steam-shot--tri .gallery-thumb {
+  aspect-ratio: 16 / 9;
+}
+
+/* ==========================================================================
+   06 · Exhibition Plates (Visual Gallery)
    ========================================================================== */
 .gallery-grid {
   display: grid;
@@ -1452,6 +1711,36 @@ kbd {
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .steam-capsules-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .capsule-card--vertical .capsule-stage--vertical {
+    padding: 1.25rem;
+  }
+
+  .capsule-card--vertical .capsule-stage--vertical img {
+    max-width: 373px;
+    height: auto;
+  }
+
+  .steam-shots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steam-shot--hero,
+  .steam-shot--tri {
+    grid-column: span 1;
+  }
+
+  .steam-shots-grid .steam-shot--tri:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .steam-shots-grid .steam-shot--tri:last-child .gallery-thumb {
+    aspect-ratio: 21 / 9;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1491,8 +1780,40 @@ kbd {
   .weapons-grid,
   .bosses-grid,
   .gallery-grid,
-  .devlog-images {
+  .devlog-images,
+  .steam-capsules-subrow,
+  .steam-shots-grid {
     grid-template-columns: 1fr;
+  }
+
+  .steam-shots-grid .steam-shot--tri:last-child .gallery-thumb {
+    aspect-ratio: 16 / 9;
+  }
+
+  .trailer-header {
+    padding: 0;
+  }
+
+  .reel-switcher {
+    width: 100%;
+  }
+
+  .reel-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.62rem 0.6rem;
+    font-size: 0.66rem;
+  }
+
+  .reel-btn:last-child {
+    border-right: none;
+  }
+
+  .reel-spec {
+    width: 100%;
+    padding: 0.45rem 0.85rem;
+    border-top: 1px solid var(--rule);
+    justify-content: center;
   }
 
   .pillar-card,

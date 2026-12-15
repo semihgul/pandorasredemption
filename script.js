@@ -1,16 +1,31 @@
 (() => {
   /* ========================================================================
-     1. Trailer Video Player & Overlay
+     1. Dual-Reel Screening Room (Teaser Trailer & Live Gameplay)
      ======================================================================== */
-  const video = document.getElementById('trailerVideo');
-  const overlay = document.getElementById('videoOverlay');
-  const heroPlayBtn = document.getElementById('heroPlayBtn');
+  const trailerFrame = document.querySelector('.trailer-frame');
+  const reelBtns = document.querySelectorAll('.reel-btn');
+  const reelSpec = document.getElementById('reelSpec');
 
-  function startTrailer() {
-    if (!video) return;
-    overlay?.classList.add('hidden');
-    video.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    const playPromise = video.play();
+  const reels = {
+    teaser: {
+      pane: document.getElementById('reel-teaser'),
+      video: document.getElementById('trailerVideo'),
+      overlay: document.getElementById('videoOverlay'),
+      spec: '1080P · MP4 · 0:45 · UNREAL ENGINE'
+    },
+    gameplay: {
+      pane: document.getElementById('reel-gameplay'),
+      video: document.getElementById('gameplayVideo'),
+      overlay: document.getElementById('gameplayOverlay'),
+      spec: '720P · MP4 · 1:01 · LIVE COMBAT CAPTURE'
+    }
+  };
+
+  function playReelVideo(reelKey) {
+    const target = reels[reelKey];
+    if (!target || !target.video) return;
+    target.overlay?.classList.add('hidden');
+    const playPromise = target.video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
         // Fallback: native controls remain accessible
@@ -18,17 +33,52 @@
     }
   }
 
-  overlay?.addEventListener('click', startTrailer);
-  overlay?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      startTrailer();
-    }
-  });
-  heroPlayBtn?.addEventListener('click', startTrailer);
+  function switchReel(reelKey, autoPlay = false) {
+    if (!reels[reelKey]) return;
 
-  video?.addEventListener('play', () => overlay?.classList.add('hidden'));
-  video?.addEventListener('ended', () => overlay?.classList.remove('hidden'));
+    Object.entries(reels).forEach(([key, r]) => {
+      const isActive = key === reelKey;
+      if (!isActive && r.video && !r.video.paused) {
+        r.video.pause();
+      }
+      r.pane?.classList.toggle('active', isActive);
+    });
+
+    reelBtns.forEach((btn) => {
+      const isActive = btn.dataset.reel === reelKey;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+
+    if (reelSpec) {
+      reelSpec.textContent = reels[reelKey].spec;
+    }
+
+    if (autoPlay) {
+      trailerFrame?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      playReelVideo(reelKey);
+    }
+  }
+
+  reelBtns.forEach((btn) => {
+    btn.addEventListener('click', () => switchReel(btn.dataset.reel, false));
+  });
+
+  Object.entries(reels).forEach(([key, r]) => {
+    r.overlay?.addEventListener('click', () => playReelVideo(key));
+    r.overlay?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        playReelVideo(key);
+      }
+    });
+    r.video?.addEventListener('play', () => r.overlay?.classList.add('hidden'));
+    r.video?.addEventListener('ended', () => r.overlay?.classList.remove('hidden'));
+  });
+
+  document.getElementById('heroPlayBtn')?.addEventListener('click', () => switchReel('teaser', true));
+  document.getElementById('heroGameplayBtn')?.addEventListener('click', () => switchReel('gameplay', true));
+  document.getElementById('gameplaySectionPlayBtn')?.addEventListener('click', () => switchReel('gameplay', true));
 
   /* ========================================================================
      2. Interactive GDD Systems Tabs
@@ -121,12 +171,14 @@
   const translations = {
     tr: {
       'meta.left': 'GDD Arşivi · 2026 Baskısı · Bireysel Bitirme Projesi',
-      'nav.trailer': 'Fragman',
+      'meta.steamBack': '← Steam Mağaza Görünümü',
+      'nav.trailer': 'Gösterim',
       'nav.overview': 'Özet',
       'nav.story': 'Hikaye',
       'nav.gameplay': 'Oynanış',
       'nav.systems': 'Sistemler',
-      'nav.gallery': 'Görseller',
+      'nav.steam': 'Steam Kiti',
+      'nav.gallery': 'Levhalar',
       'nav.devlog': 'Devlog',
       'nav.pdf': 'Tam GDD ↗',
 
@@ -134,10 +186,14 @@
       'hero.quote': '“Kutuda bir şey daha vardı. Hepsinden daha tehlikeli olanı. Umut.”',
       'hero.lead': 'Yunan mitolojisindeki Pandora\'nın Kutusu efsanesinden esinlenen üçüncü şahıs psikolojik fantastik aksiyon oyunu. <strong>Mneme Terapisi</strong> adı verilen deneysel tedaviyle Pandora, <strong>Elpis Dünyası</strong> içinde gerçek hayat travmalarının mitolojik yansımalarıyla yüzleşiyor.',
       'hero.watchBtn': '▶ Fragmanı İzle',
+      'hero.gameplayBtn': '▶ Oynanışı İzle',
+      'hero.steamPageBtn': '← Steam Sayfası',
       'hero.gddBtn': 'GDD İndir (PDF)',
       'hero.portfolioBtn': 'Portfolyo ↗',
-      'hero.trailerLabel': 'Gösterim Odası · Resmi Oynanış Fragmanı',
+      'hero.reelTeaser': 'Kayıt 01 · Resmi Fragman',
+      'hero.reelGameplay': 'Kayıt 02 · Canlı Oynanış',
       'hero.playOverlay': 'Fragmanı Oynat',
+      'hero.playGameplayOverlay': 'Canlı Oynanışı Oynat (1:01)',
 
       'spec.genreLabel': 'Tür',
       'spec.genreVal': 'Bullet-Heaven Roguelite',
@@ -198,6 +254,10 @@
       'controls.skills': 'Aktif Yetenekler',
       'controls.interact': 'Tapınak Etkileşimi',
       'controls.inv': 'Envanter / İstatistik',
+      'gameplay.reelEyebrow': 'UNREAL ENGINE KAYDI · KAYIT 02 · 1:01',
+      'gameplay.reelTitle': 'Temel Döngüyü Canlı Savaşta Görün',
+      'gameplay.reelDesc': 'Arena içi hareketi, düşman dalgalarından kaçınmayı, kızıl alan yeteneklerini, ruh taşlarını ve el çizimi Yunan mürekkebi Power-Up seçim ekranını canlı izleyin.',
+      'gameplay.reelBtn': '▶ Oynanış Kaydını Başlat',
 
       'systems.eyebrow': 'Bölüm 04 · Sistem İndeksi',
       'systems.title': 'Savaş & İlerleme Referansı',
@@ -214,7 +274,27 @@
       'sys.passiveHeading': 'Öne Çıkan Pasif Eşyalar (GDD Durumu)',
       'sys.metaHeading': 'Kalıcı Meta İlerleme (Psyche Essence)',
 
-      'gallery.eyebrow': 'Bölüm 05 · Sergi Levhaları',
+      'steam.eyebrow': 'Bölüm 05 · Steam Mağaza Kiti',
+      'steam.title': 'Mağaza Kapsülleri & Arena Kareleri',
+      'steam.desc': 'Steam mağaza standartlarında hazırlanan kapsül görselleri ve Unreal Engine içi geniş ekran arena kareleri. Tam boyutta incelemek için herhangi bir görsele tıklayın.',
+      'steam.capsHeading': 'Bölüm I · Steam Kapsül Seti',
+      'steam.cMainTitle': 'Mağaza Ana Vitrin Afişi',
+      'steam.cHeaderTitle': 'Mağaza Sayfası Başlığı',
+      'steam.cSmallTitle': 'Arama & Liste Şeridi',
+      'steam.cVertTitle': 'Kütüphane & Dikey Kapak',
+      'steam.shotsHeading': 'Bölüm II · Oyun İçi Mağaza Kareleri (01–05)',
+      'steam.s1Title': 'Kanatlı Sandalet Anıtı',
+      'steam.s1Desc': 'Gün batımında taş döşeli Elpis çayırından yükselen devasa mitolojik anıt',
+      'steam.s2Title': 'Elpis Düşman Dalgası',
+      'steam.s2Desc': 'İlerleyen Ponos iskeletleri, pelerinli gölgeler ve toplanabilir amfora objeleri',
+      'steam.s3Title': 'Saplı Kılıç & Sunak Kubbeleri',
+      'steam.s3Desc': 'Parlayan altın sunak kubbelerine bakan kadim kılıç anıtı',
+      'steam.s4Title': 'Köz Köklü Yükselen Heykel',
+      'steam.s4Desc': 'Erimiş köz köklerden göğe yükselen sürreal mermer figür',
+      'steam.s5Title': 'Sütunlu Galeri & Kılıç Efekti',
+      'steam.s5Desc': 'Prosedürel kolezyum kemerleri, kızıl sunak kubbesi ve stilize saldırı izi',
+
+      'gallery.eyebrow': 'Bölüm 06 · Sergi Levhaları',
       'gallery.title': '3D Modeller, Düşmanlar & Oyun İçi Arayüz',
       'gallery.desc': 'Unreal Engine prototipi için tek kişi tarafından geliştirilen 3D modeller, dokular, arayüz çizimleri ve çevre tasarımları. İncelemek için görsellere tıklayın.',
       'gal.g1Title': 'Prosedürel Arena Genel Görünüm',
@@ -227,7 +307,7 @@
       'gal.g6Title': 'Psyche (Ψ) Rün Taşı',
       'gal.g6Desc': 'Oyma Mermer Çevre Objesi',
 
-      'devlog.eyebrow': 'Bölüm 06 · Sanat Yönetimi & Alan Notları',
+      'devlog.eyebrow': 'Bölüm 07 · Sanat Yönetimi & Alan Notları',
       'devlog.title': 'Sanat, Ses Tasarımı & Son Devlog',
       'devlog.desc': 'Yunan vazo silüetleri, mermer bosslar, uyarlanabilir trajik enstrümantasyon ve Unreal Engine PCG iş akışı.',
       'art.title': 'Görsel & Arayüz Yönetimi',

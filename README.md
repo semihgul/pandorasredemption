@@ -10,8 +10,10 @@
 
 ## Quick Links
 
-- **Live GDD Showcase Page (with Trailer):** [semihgul.github.io/pandorasredemption](https://semihgul.github.io/pandorasredemption/) *(source: [`index.html`](./index.html))*
+- **Live Steam Storefront Showcase (Trailer, Gameplay & Capsules):** [semihgul.github.io/pandorasredemption](https://semihgul.github.io/pandorasredemption/) *(source: [`index.html`](./index.html))*
+- **Editorial GDD Archive View:** [semihgul.github.io/pandorasredemption/gdd.html](https://semihgul.github.io/pandorasredemption/gdd.html) *(source: [`gdd.html`](./gdd.html))*
 - **Gameplay Teaser Trailer (MP4):** [`PRTrailer.mp4`](./PRTrailer.mp4)
+- **Live Combat Gameplay Capture (MP4):** [`PRGameplay.mp4`](./PRGameplay.mp4)
 - **Full Game Design Document (PDF):** [`SemihGul_Final_GDD.pdf`](./SemihGul_Final_GDD.pdf)
 - **GitHub Repository:** [github.com/semihgul/pandorasredemption](https://github.com/semihgul/pandorasredemption)
 - **Developer Portfolio Page:** [semihgll.space/game/pandoras-redemption](https://semihgll.space/game/pandoras-redemption)
@@ -59,6 +61,22 @@
 | **Hekate's Torch** | Magical | Fire | **→ Prometheus' Eternal Flame** *(Permanent burning zones)* |
 | **Zeus' Lightning** | Magical | Lightning | **→ Keraunos** *(Screen-wide lightning storm)* |
 | **Khrysomallos Staff** | Magical | Chaos | **→ Tyche's Fate** *(Crit explosions, triple-damage proc)* |
+
+---
+
+## Steam Storefront Kit & In-Engine Stills
+
+| Main Capsule (`616×353`) | Header Capsule (`460×215`) |
+| :---: | :---: |
+| ![Steam Main Capsule](./assets/images/steam_main_capsule.webp) | ![Steam Header Capsule](./assets/images/steam_header_capsule.webp) |
+
+| Winged Sandal Monument | Elpis Horde Encounter |
+| :---: | :---: |
+| ![Winged Sandal Monument](./assets/images/steam_shot_2.webp) | ![Elpis Horde Encounter](./assets/images/steam_shot_4.webp) |
+
+| Planted Blade & Shrine Auras | Ember-Rooted Statue | Colonnade & Slash VFX |
+| :---: | :---: | :---: |
+| ![Planted Blade](./assets/images/steam_shot_1.webp) | ![Ember-Rooted Statue](./assets/images/steam_shot_3.webp) | ![Colonnade VFX](./assets/images/steam_shot_5.webp) |
 
 ---
 
